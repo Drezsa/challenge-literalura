@@ -16,9 +16,10 @@ public class LivroService {
         return repositorio.save(livro);
     }
 
-    public List<Livro> listarTodos() {
+    public List<Livro> listarTodosOsLivros() {
         return repositorio.findAll();
     }
+
 
     public List<Livro> buscarPorIdioma(String idioma) {
         return repositorio.findByIdiomaIgnoreCase(idioma);

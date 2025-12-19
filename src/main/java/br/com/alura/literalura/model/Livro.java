@@ -9,13 +9,15 @@ public class Livro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String titulo;
-    private String autor;
     private String idioma;
     private Integer numeroDownloads;
 
+    @ManyToOne
+    private Autor autor;
+
     public Livro(){}
 
-    public Livro(String titulo, String autor, String idioma, Integer numeroDownloads) {
+    public Livro(String titulo, Autor autor, String idioma, Integer numeroDownloads) {
         this.titulo = titulo;
         this.autor = autor;
         this.idioma = idioma;
