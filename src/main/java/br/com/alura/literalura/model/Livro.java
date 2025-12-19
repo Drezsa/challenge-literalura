@@ -13,6 +13,7 @@ public class Livro {
     private Integer numeroDownloads;
 
     @ManyToOne
+    @JoinColumn(name = "autor_id")
     private Autor autor;
 
     public Livro(){}

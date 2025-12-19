@@ -20,10 +20,6 @@ public class Principal {
     private AutorService autorService;
 
     private Scanner leitura = new Scanner(System.in);
-    private ConsumoApi consumo = new ConsumoApi();
-    private ConverteDados conversor = new ConverteDados();
-    private final String ENDERECO = "https://gutendex.com/books/?search=";
-
 
     public  void exibeMenu() {
         var opcao = -1;
@@ -66,40 +62,9 @@ public class Principal {
 
         private void buscarLivroPorTitulo(){
             System.out.println("Digite o título do livro: ");
-            var tituloBuscado = leitura.nextLine().toLowerCase();
+            var titulo = leitura.nextLine().toLowerCase();
 
-            String endereco = ENDERECO + tituloBuscado.replace(" ", "%20");
-
-            String json = consumo.obterDados(endereco);
-
-            DadosResposta resposta = conversor.obterDados(json, DadosResposta.class);
-
-            if (resposta.livros().isEmpty()){
-                System.out.println("Livro não encontrado.");
-                return;
-            }
-
-            DadosLivro dadosLivro = resposta.livros().get(0);
-            String titulo = dadosLivro.titulo();
-
-            DadosAutor dadosAutor = dadosLivro.autores().get(0);
-
-            Autor autor = new Autor(dadosAutor.nome(), dadosAutor.anoNascimento(), dadosAutor.anoFalecimento());
-
-            autor = autorService.salvarOuBuscar(autor);
-
-            String idioma = dadosLivro.idiomas().isEmpty()
-                    ? "Idioma desconhecido"
-                    : dadosLivro.idiomas().get(0);
-
-            Integer dawnloads = dadosLivro.totalDownloads();
-
-            Livro livro = new Livro(titulo, autor, idioma, dawnloads);
-
-            livroService.salvar(livro);
-
-            System.out.println("\nLivro encontrado:\n");
-            System.out.println(livro);
+            livroService.buscarESalvarLivroPorTitulo(titulo);
         }
 
         private void listarLivrosRegistrados() {

@@ -1,6 +1,6 @@
 package br.com.alura.literalura.service;
 
-import br.com.alura.literalura.model.Livro;
+import br.com.alura.literalura.model.*;
 import br.com.alura.literalura.repository.LivroRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -11,6 +11,46 @@ import java.util.List;
 public class LivroService {
     @Autowired
     private LivroRepository repositorio;
+
+    @Autowired
+    private AutorService autorService;
+
+    private ConsumoApi consumo = new ConsumoApi();
+    private ConverteDados conversor = new ConverteDados();
+    private final String ENDERECO = "https://gutendex.com/books/?search=";
+
+    public void buscarESalvarLivroPorTitulo(String tituloBuscado) {
+        String endereco = ENDERECO + tituloBuscado.replace(" ", "%20");
+
+        String json = consumo.obterDados(endereco);
+
+        DadosResposta resposta = conversor.obterDados(json, DadosResposta.class);
+
+
+        if (resposta.livros().isEmpty()){
+            System.out.println("Livro não encontrado.");
+            return;
+        }
+
+        DadosLivro dadosLivro = resposta.livros().get(0);
+
+        DadosAutor dadosAutor = dadosLivro.autores().get(0);
+
+        Autor autor = autorService.salvarOuBuscar(new Autor(dadosAutor.nome(), dadosAutor.anoNascimento(), dadosAutor.anoFalecimento()));
+
+        autor = autorService.salvarOuBuscar(autor);
+
+        String idioma = dadosLivro.idiomas().isEmpty()
+                ? "Idioma desconhecido"
+                : dadosLivro.idiomas().get(0);
+
+        Livro livro = new Livro(dadosLivro.titulo(), autor, idioma, dadosLivro.totalDownloads());
+
+        repositorio.save(livro);
+
+        System.out.println("\nLivro encontrado:\n");
+        System.out.println(livro);
+    }
 
     public Livro salvar(Livro livro) {
         return repositorio.save(livro);
