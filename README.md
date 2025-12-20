@@ -35,22 +35,25 @@ Desenvolver um catálogo de livros que permita:
 ## 📸 Demonstração da Aplicação
 
 ### Menu inicial
-![Menu da aplicação](imagens/menu.jpeg)
+![Menu da aplicação](imagens/menu.png)
 
 ### Busca de livro por título
-![Busca de livro](imagens/buscar-livro.jpeg)
+![Busca de livro](imagens/buscar-livro.jpg)
 
 ### Listagem de livros cadastrados
-![Listagem de livros](imagens/listar-livro.jpeg)
+![Listagem de livros](imagens/listar-livro.jpg)
+
+### Listar autores
+![Listar autores](imagens/listar-autores.jpg)
 
 ### Autores vivos em determinado ano
-![Autores vivos](imagens/atores-vivos.jpeg)
+![Autores vivos](imagens/autores-vivos.jpg)
 
 ### Livros em um determinado idioma
-![Livros em um idioma](imagens/determinado-idioma.jpeg)
+![Livros em um idioma](imagens/determinado-idioma.jpg)
 
 ### Estatística por idioma
-![Estatística por idioma](imagens/estatística-idioma.jpeg)
+![Estatística por idioma](imagens/estatistica-idioma.jpg)
 
 ---
 
