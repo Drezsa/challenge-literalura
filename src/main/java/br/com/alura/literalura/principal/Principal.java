@@ -11,23 +11,26 @@ import java.util.Scanner;
 
 @Component
 public class Principal {
-    @Autowired
-    private LivroService livroService;
+    private final LivroService livroService;
+    private final AutorService autorService;
+    private final Scanner leitura = new Scanner(System.in);
 
     @Autowired
-    private AutorService autorService;
-
-    private Scanner leitura = new Scanner(System.in);
+    public Principal(LivroService livroService, AutorService autorService) {
+        this.livroService = livroService;
+        this.autorService = autorService;
+    }
 
     public  void exibeMenu() {
         var opcao = -1;
         while (opcao != 0) {
             var menu = """
-                    1 - buscar livro pelo título
-                    2 - listar livros registrados\s
-                    3 - listar autores registrados\s
-                    4 - listar autores vivos em um determinado ano
-                    5 - listar livros em um determinado idioma\s
+                    1 - Buscar livro pelo título
+                    2 - Listar livros registrados\s
+                    3 - Listar autores registrados\s
+                    4 - Listar autores vivos em um determinado ano
+                    5 - Listar livros em um determinado idioma\s
+                    6 - Exibir estatísticas por idioma\s
                     
                     0 - sair
                     """;
@@ -52,6 +55,9 @@ public class Principal {
                 case 5:
                     listarLivrosPorIdioma();
                     break;
+                case 6:
+                    exibirEstatisticaPorIdioma();
+                    break;
                 case 0:
                     System.out.println("Saindo....");
                     break;
@@ -64,7 +70,7 @@ public class Principal {
 
         private void buscarLivroPorTitulo(){
             System.out.println("Digite o título do livro: ");
-            var titulo = leitura.nextLine().toLowerCase();
+            var titulo = leitura.nextLine();
 
             livroService.buscarESalvarLivroPorTitulo(titulo);
         }
@@ -120,6 +126,10 @@ public class Principal {
 
             System.out.println("\nLivros no idioma '" + idioma + "':\n");
             livros.forEach(System.out::println);
+        }
+
+        private void exibirEstatisticaPorIdioma() {
+            livroService.exibirEstatisticasPorIdioma();
         }
 
 }

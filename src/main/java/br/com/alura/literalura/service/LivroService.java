@@ -34,11 +34,14 @@ public class LivroService {
 
         DadosLivro dadosLivro = resposta.livros().get(0);
 
+        if (repositorio.findByTituloIgnoreCase(dadosLivro.titulo()).isPresent()) {
+            System.out.println("Livro já cadastrado.");
+            return;
+        }
+
         DadosAutor dadosAutor = dadosLivro.autores().get(0);
 
         Autor autor = autorService.salvarOuBuscar(new Autor(dadosAutor.nome(), dadosAutor.anoNascimento(), dadosAutor.anoFalecimento()));
-
-        autor = autorService.salvarOuBuscar(autor);
 
         String idioma = dadosLivro.idiomas().isEmpty()
                 ? "Idioma desconhecido"
@@ -52,26 +55,26 @@ public class LivroService {
         System.out.println(livro);
     }
 
-    public Livro salvar(Livro livro) {
-        return repositorio.save(livro);
-    }
-
     public List<Livro> listarTodosOsLivros() {
         return repositorio.findAll();
     }
 
-    public void exibirEstatisticasPorIdiomaComStream() {
+    public void exibirEstatisticasPorIdioma() {
         List<Livro> livros = repositorio.findAll();
 
-        long livrosPt = livros.stream()
-                .filter(l -> l.getIdioma().equalsIgnoreCase("pt"))
-                .count();
+        long livrosPt = repositorio.countByIdiomaIgnoreCase("pt");
 
-        long livrosEn = livros.stream()
-                .filter(l -> l.getIdioma().equalsIgnoreCase("en"))
-                .count();
+        long livrosEn = repositorio.countByIdiomaIgnoreCase("en");
 
-        System.out.println("\n📊 Estatísticas por idioma (Streams):");
+//        long livrosPt = livros.stream()
+//                .filter(l -> l.getIdioma().equalsIgnoreCase("pt"))
+//                .count();
+
+//        long livrosEn = livros.stream()
+//                .filter(l -> l.getIdioma().equalsIgnoreCase("en"))
+//                .count();
+
+        System.out.println("\nEstatísticas por idioma (Streams):");
         System.out.println("Português (pt): " + livrosPt + " livro(s)");
         System.out.println("Inglês (en): " + livrosEn + " livros(s)");
 

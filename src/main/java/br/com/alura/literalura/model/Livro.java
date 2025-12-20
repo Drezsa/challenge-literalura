@@ -13,7 +13,7 @@ public class Livro {
     private Integer numeroDownloads;
 
     @ManyToOne
-    @JoinColumn(name = "autor_id")
+    @JoinColumn(name = "autor_id", nullable = false)
     private Autor autor;
 
     public Livro(){}
@@ -40,6 +40,6 @@ public class Livro {
                Autor: %s
                Idioma: %s
                Downloads: %d
-               """.formatted(titulo, autor, idioma, numeroDownloads);
+               """.formatted(titulo, autor.getNome(), idioma, numeroDownloads);
     }
 }
