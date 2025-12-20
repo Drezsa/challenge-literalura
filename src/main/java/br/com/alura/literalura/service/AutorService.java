@@ -10,21 +10,27 @@ import java.util.List;
 @Service
 public class AutorService {
     @Autowired
-    private AutorRepository repository;
+    private AutorRepository repositorio;
 
     public Autor salvarOuBuscar(Autor autor) {
-        return repository
+        return repositorio
                 .findByNomeIgnoreCase(autor.getNome())
-                .orElseGet(() -> repository.save(autor));
+                .orElseGet(() -> repositorio.save(autor));
     }
 
     public List<Autor> listarTodosOsAutores() {
-        return repository.findAll();
+        return repositorio.findAll();
     }
 
     public List<Autor> autoresVivosNoAno(Integer ano) {
-        return repository.findByAnoNascimentoLessThanEqualAndAnoFalecimentoGreaterThanEqual(
-                ano, ano
-        );
+        List<Autor> autoresFalecidosDepois =  repositorio.findByAnoNascimentoLessThanEqualAndAnoFalecimentoGreaterThanEqual(ano, ano);
+
+        List<Autor> autoresAindaVivos = repositorio.findByAnoNascimentoLessThanEqualAndAnoFalecimentoIsNull(ano);
+
+        autoresFalecidosDepois.addAll(autoresAindaVivos);
+
+        return autoresFalecidosDepois;
     }
+
+
 }

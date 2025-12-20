@@ -10,6 +10,8 @@ public interface AutorRepository extends JpaRepository<Autor, Long > {
 
     Optional<Autor> findByNomeIgnoreCase(String nome);
 
-    List<Autor> findByAnoNascimentoLessThanEqualAndAnoFalecimentoGreaterThanEqual(Integer anoInicio, Integer anoFim);
+    List<Autor> findByAnoNascimentoLessThanEqualAndAnoFalecimentoGreaterThanEqual(Integer anoNascimento, Integer anoFalecimento);
+
+    List<Autor> findByAnoNascimentoLessThanEqualAndAnoFalecimentoIsNull(Integer anoNascimento);
 
 }

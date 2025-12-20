@@ -60,6 +60,22 @@ public class LivroService {
         return repositorio.findAll();
     }
 
+    public void exibirEstatisticasPorIdiomaComStream() {
+        List<Livro> livros = repositorio.findAll();
+
+        long livrosPt = livros.stream()
+                .filter(l -> l.getIdioma().equalsIgnoreCase("pt"))
+                .count();
+
+        long livrosEn = livros.stream()
+                .filter(l -> l.getIdioma().equalsIgnoreCase("en"))
+                .count();
+
+        System.out.println("\n📊 Estatísticas por idioma (Streams):");
+        System.out.println("Português (pt): " + livrosPt + " livro(s)");
+        System.out.println("Inglês (en): " + livrosEn + " livros(s)");
+
+    }
 
     public List<Livro> buscarPorIdioma(String idioma) {
         return repositorio.findByIdiomaIgnoreCase(idioma);

@@ -2,8 +2,6 @@ package br.com.alura.literalura.principal;
 
 import br.com.alura.literalura.model.*;
 import br.com.alura.literalura.service.AutorService;
-import br.com.alura.literalura.service.ConsumoApi;
-import br.com.alura.literalura.service.ConverteDados;
 import br.com.alura.literalura.service.LivroService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -47,11 +45,15 @@ public class Principal {
                     break;
                 case 3:
                     listarAutoresRegistrados();
-                case 0:
-                    System.out.println("Saindo....");
                     break;
                 case 4:
                     listarAutoresVivosNoAno();
+                    break;
+                case 5:
+                    listarLivrosPorIdioma();
+                    break;
+                case 0:
+                    System.out.println("Saindo....");
                     break;
                 default:
                     System.out.println("Opção inválida");
@@ -75,7 +77,7 @@ public class Principal {
                 return;
             }
 
-            System.out.println("\n📚 Livros registrados:\n");
+            System.out.println("\nLivros registrados:\n");
             livros.forEach(System.out::println);
         }
 
@@ -103,6 +105,21 @@ public class Principal {
             }
 
             autores.forEach(System.out::println);
+        }
+
+        private void listarLivrosPorIdioma() {
+            System.out.println("Digite um Idioma (pt, en, es): ");
+            String idioma = leitura.nextLine();
+
+            var livros = livroService.buscarPorIdioma(idioma);
+
+            if (livros.isEmpty()) {
+                System.out.println("Nenhum livro encontrado com o Idioma Informado.");
+                return;
+            }
+
+            System.out.println("\nLivros no idioma '" + idioma + "':\n");
+            livros.forEach(System.out::println);
         }
 
 }
