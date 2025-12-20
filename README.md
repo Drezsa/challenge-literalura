@@ -35,25 +35,25 @@ Desenvolver um catálogo de livros que permita:
 ## 📸 Demonstração da Aplicação
 
 ### Menu inicial
-![Menu da aplicação](imagens/menu.png)
+<img width="673" height="500" alt="menu" src="https://github.com/user-attachments/assets/12a317f9-364e-4627-a660-7c68dda027c1" />
 
 ### Busca de livro por título
-![Busca de livro](imagens/buscar-livro.jpg)
+![buscar-livro](https://github.com/user-attachments/assets/1eaf39cc-c89e-4789-ba68-146c33e90e7f)
 
 ### Listagem de livros cadastrados
-![Listagem de livros](imagens/listar-livro.jpg)
+![listar-livro](https://github.com/user-attachments/assets/67933ce3-6359-47b3-88b9-65c295875e92)
 
 ### Listar autores
-![Listar autores](imagens/listar-autores.jpg)
+![listar-autores](https://github.com/user-attachments/assets/9e5dff8d-cfdc-46e2-aee4-b00287cc5c78)
 
 ### Autores vivos em determinado ano
-![Autores vivos](imagens/autores-vivos.jpg)
+![autores-vivos](https://github.com/user-attachments/assets/69a714c5-ed20-463c-9a58-a8b3a45e4c8d)
 
 ### Livros em um determinado idioma
-![Livros em um idioma](imagens/determinado-idioma.jpg)
+![determinado-idioma](https://github.com/user-attachments/assets/40fd81ac-bc65-479e-af2a-372d30bcbb6e)
 
 ### Estatística por idioma
-![Estatística por idioma](imagens/estatistica-idioma.jpg)
+![estatistica-idioma](https://github.com/user-attachments/assets/742eacd2-f0ea-4d1b-a57e-814725bb69ce)
 
 ---
 
