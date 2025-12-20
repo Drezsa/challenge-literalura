@@ -130,6 +130,8 @@ public class Principal {
 
         private void exibirEstatisticaPorIdioma() {
             livroService.exibirEstatisticasPorIdioma();
+            System.out.println("\n------------------------------\n");
+
         }
 
 }
